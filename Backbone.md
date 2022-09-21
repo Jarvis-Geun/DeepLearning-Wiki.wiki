@@ -2,8 +2,6 @@
 
 - [DETR: End-to-End Object Detection with Transformers](https://arxiv.org/pdf/2005.12872.pdf)
 
-<br>
-
 # Backbone 톺아보기
 
 <img width="1129" alt="image" src="https://user-images.githubusercontent.com/89339223/191587298-da61d9e9-bfbf-4d5a-93b9-a344a16f9fdd.png">
@@ -12,13 +10,13 @@
 
 `-` Shape
 
-input_image [batch_size, 3, Height, Width]  
+input_image `[batch_size, 3, Height, Width]`  
 ⬇️  
 Image features(input_image)  
 ⬇️  
-output_features [batch_size, 2048, h/32, w/32]  
+output_features `[batch_size, 2048, h/32, w/32]`  
 ⬇️  
-[batch_size, seq_len, d_model] = [batch_size, w/32 * h/32, 256]
+[batch_size, seq_len, d_model] = `[batch_size, w/32 * h/32, 256]`
 
 <br>
 
@@ -27,6 +25,7 @@ output_features [batch_size, 2048, h/32, w/32]
 
 ```python
 def build_backbone(args):
+    # positional encoding
     position_embedding = build_position_encoding(args)
     train_backbone = args.lr_backbone > 0
     return_interm_layers = args.masks
@@ -55,6 +54,7 @@ def build_position_encoding(args):
 
     return position_embedding
 ```
+- `default` : PositionEmbeddingSine
 
 <br>
 
@@ -102,3 +102,59 @@ class PositionEmbeddingSine(nn.Module):
         pos = torch.cat((pos_y, pos_x), dim=3).permute(0, 3, 1, 2)
         return pos
 ```
+
+`-` PositionEmbeddingLearned
+
+- [PositionEmbeddingLearned](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/position_encoding.py#L51)
+
+```python
+# models/position_encoding.py
+class PositionEmbeddingLearned(nn.Module):
+    """
+    Absolute pos embedding, learned.
+    """
+    def __init__(self, num_pos_feats=256):
+        super().__init__()
+        self.row_embed = nn.Embedding(50, num_pos_feats)
+        self.col_embed = nn.Embedding(50, num_pos_feats)
+        self.reset_parameters()
+
+    def reset_parameters(self):
+        nn.init.uniform_(self.row_embed.weight)
+        nn.init.uniform_(self.col_embed.weight)
+
+    def forward(self, tensor_list: NestedTensor):
+        x = tensor_list.tensors
+        h, w = x.shape[-2:]
+        i = torch.arange(w, device=x.device)
+        j = torch.arange(h, device=x.device)
+        x_emb = self.col_embed(i)
+        y_emb = self.row_embed(j)
+        pos = torch.cat([
+            x_emb.unsqueeze(0).repeat(h, 1, 1),
+            y_emb.unsqueeze(1).repeat(1, w, 1),
+        ], dim=-1).permute(2, 0, 1).unsqueeze(0).repeat(x.shape[0], 1, 1, 1)
+        return pos
+```
+
+<br>
+
+## Backbone
+- [build_backbone](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/backbone.py#L116) ➡️ [Backbone](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/backbone.py#L83)
+
+```python
+# models/backbone.py
+class Backbone(BackboneBase):
+    """ResNet backbone with frozen BatchNorm."""
+    def __init__(self, name: str,
+                 train_backbone: bool,
+                 return_interm_layers: bool,
+                 dilation: bool):
+        backbone = getattr(torchvision.models, name)(
+            replace_stride_with_dilation=[False, False, dilation],
+            pretrained=is_main_process(), norm_layer=FrozenBatchNorm2d)
+        num_channels = 512 if name in ('resnet18', 'resnet34') else 2048
+        super().__init__(backbone, train_backbone, num_channels, return_interm_layers)
+```
+- `default` : ResNet50
+- torchvision에서 backbone 모델(ResNet)을 불러온다.
