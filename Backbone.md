@@ -44,7 +44,7 @@ def build_backbone(args):
 
 <img width="1128" alt="image" src="https://user-images.githubusercontent.com/89339223/191594031-6561d2fb-677e-474b-88b8-8321745ec1d6.png">
 
-
+- `shape` : [w/32 * h/32, batch_size, d_model(=hidden_dim, 256)]
 - [build_position_encoding](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/position_encoding.py#L79)
 
 ```python
