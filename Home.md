@@ -5,6 +5,8 @@ Welcome to the DeepLearning-Wiki wiki!
 - [Transformer](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/Transformer)
 - [DETR](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/DETR)
 - [Hungarian Matcher](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/HungarianMatcher)
+- [Set Criterion](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/SetCriterion)
+- [Config](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/Config)
 
 <br>
 
