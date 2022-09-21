@@ -1,4 +1,6 @@
 # Hungarian Matcher 톺아보기
+<img width="753" alt="image" src="https://user-images.githubusercontent.com/89339223/191619371-ffbcee08-f8c8-459d-8f1f-1c7c8898a175.png">
+
 
 - [HungarianMatcher](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/matcher.py#L12)
 ```python
@@ -90,6 +92,10 @@ class HungarianMatcher(nn.Module):
 - [torch.cdist](https://pytorch.org/docs/stable/generated/torch.cdist.html) : p-norm distance
 
 ### gIOU Bounding Box cost
+<img width="727" alt="image" src="https://user-images.githubusercontent.com/89339223/191619152-6078c8f7-e9b1-4b44-8365-9afe53d48b74.png">
+
+<img width="640" alt="image" src="https://user-images.githubusercontent.com/89339223/191619203-e2087ed5-ac23-4a2e-a9f7-2970e550d089.png">
+
 ```python
         # Compute the giou cost between boxes
         cost_giou = -generalized_box_iou(box_cxcywh_to_xyxy(out_bbox), box_cxcywh_to_xyxy(tgt_bbox))
