@@ -88,4 +88,4 @@ def forward(self, samples: NestedTensor):
         return out
 ```
 - `pred_logits(class)` : `[decoder_layers, batch_size, num_queries(=100), num_classes+1(=92)]`
-- `pred_boxes(bbox)` : `[decoder_layers, batch_size, num_queries, 4(=box_coordinates[center_x, center_y, height, width])]
+- `pred_boxes(bbox)` : `[decoder_layers, batch_size, num_queries, 4(=box_coordinates[center_x, center_y, height, width])]`
