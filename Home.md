@@ -59,4 +59,35 @@ self.query_embed = nn.Embedding(num_queries, hidden_dim)
 ➡️ `[decoder_layers, batch_size, num_queries(=100), num_classes+1(=92)]`
 
 ### pred_boxes(bbox)
-➡️ `[decoder_layers, batch_size, num_queries, 4(=box_coordinates[center_x, center_y, height, width])]`
+➡️ `[decoder_layers, batch_size, num_queries, 4(=[center_x, center_y, height, width])]`
+
+<br>
+
+## Bipartie-matching
+- [Hungarian Matcher](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/Hungarian-Matcher)
+
+```python
+...
+        # Compute the classification cost. Contrary to the loss, we don't use the NLL,
+        # but approximate it in 1 - proba[target class].
+        # The 1 is a constant that doesn't change the matching, it can be ommitted.
+        cost_class = -out_prob[:, tgt_ids]
+
+        # Compute the L1 cost between boxes
+        cost_bbox = torch.cdist(out_bbox, tgt_bbox, p=1)
+
+        # Compute the giou cost betwen boxes
+        cost_giou = -generalized_box_iou(box_cxcywh_to_xyxy(out_bbox), box_cxcywh_to_xyxy(tgt_bbox))
+
+        # Final cost matrix
+        C = self.cost_bbox * cost_bbox + self.cost_class * cost_class + self.cost_giou * cost_giou
+        C = C.view(bs, num_queries, -1).cpu()
+
+        sizes = [len(v["boxes"]) for v in targets]
+        indices = [linear_sum_assignment(c[i]) for i, c in enumerate(C.split(sizes, -1))]
+        return [(torch.as_tensor(i, dtype=torch.int64), torch.as_tensor(j, dtype=torch.int64)) for i, j in indices]
+```
+- `Classification cost`
+- `Bounding box cost`
+- `gIOU bounding box cost`
+- [`linear_sum_assignment`](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/matcher.py#L81)
