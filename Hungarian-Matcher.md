@@ -73,6 +73,8 @@ class HungarianMatcher(nn.Module):
         return [(torch.as_tensor(i, dtype=torch.int64), torch.as_tensor(j, dtype=torch.int64)) for i, j in indices]
 ```
 - [linear_sum_assignment](https://docs.scipy.org/doc/scipy-0.18.1/reference/generated/scipy.optimize.linear_sum_assignment.html)
+- [Linear Sum Assignment Problem (LSPM)](http://www.assignmentproblems.com/doc/LSAPIntroduction.pdf)
+- [[Wikipedia] Hungarian Algorithm](https://en.wikipedia.org/wiki/Hungarian_algorithm)
 
 <br>
 
