@@ -2,9 +2,9 @@ Welcome to the DeepLearning-Wiki wiki!
 
 ## DETR Review
 - [Backbone](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/Backbone)
-- Transformer
-- DETR
-- Hungarian Matcher
+- [Transformer](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/Transformer)
+- [DETR](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/DETR)
+- [Hungarian Matcher](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/HungarianMatcher)
 
 <br>
 
