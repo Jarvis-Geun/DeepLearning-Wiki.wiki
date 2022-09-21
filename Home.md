@@ -56,7 +56,7 @@ self.query_embed = nn.Embedding(num_queries, hidden_dim)
 - [FFN shape](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/DETR)
 
 ### pred_logits(class)  
-➡️ [decoder_layers, batch_size, num_queries(=100), num_classes+1(=92)]
+➡️ `[decoder_layers, batch_size, num_queries(=100), num_classes+1(=92)]`
 
 ### pred_boxes(bbox)
-➡️ [decoder_layers, batch_size, num_queries, 4(=box_coordinates[center_x, center_y, height, width])]
+➡️ `[decoder_layers, batch_size, num_queries, 4(=box_coordinates[center_x, center_y, height, width])]`
