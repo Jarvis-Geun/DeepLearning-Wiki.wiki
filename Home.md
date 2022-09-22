@@ -91,3 +91,8 @@ self.query_embed = nn.Embedding(num_queries, hidden_dim)
 - `Bounding box cost`
 - `gIOU bounding box cost`
 - [`linear_sum_assignment`](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/matcher.py#L81)
+
+<br>
+
+## Encoder - Decoder
+- Encoder에서 `[h/32 * w/32, batch_size, hidden_dim]` 크기로 출력되며, Decoder에서도 마찬가지로 `[h/32 * w/32, batch_size, hideen_dim]`을 `memory(=src) 변수`로 입력받는다. 이 때, Encoder에서 Decoder로 병렬적으로 전달되는 것이 아니라 Encoder는 Encoder에서만 Decoder는 Decoder에서만 병렬적으로 처리되며, 최종 입출력 값은 `[encoder_layers(또는 decoder_layers), h/32 * w/32, batch_size, hidden_dim]`로 출력되지 않는다는 것을 주의하도록 한다. [참고링크](https://github.com/Jarvis-Geun/DeepLearning-Wiki/wiki/Transformer#transformer-encoder)
