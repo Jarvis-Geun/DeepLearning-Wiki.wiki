@@ -235,7 +235,8 @@ class TransformerDecoder(nn.Module):
 
         return output.unsqueeze(0)
 ```
-- TransformerDecoderLayer를 `deepcopy` 후, 병렬적으로 처리한다.
+- TransformerDecoderLayer를 `deepcopy` 후, layer들을 처리한다.
+- `return_intermediate`에 의해 `[batch_size, num_queries, hidden_dim]` ➡️ `[decoder_layers(=6), batch_size(=2), num_queries(=100), hidden_dim(=256)]`으로 변하게 된다.
 
 <br>
 
