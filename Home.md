@@ -21,6 +21,8 @@ Welcome to the DeepLearning-Wiki wiki!
 
 <br>
 
+<img width="1028" alt="image" src="https://user-images.githubusercontent.com/89339223/191767447-3dda6847-6c1a-4ac8-86c6-d38b6227099f.png">
+
 ## Questions
 ### Object_queries
 - [Why use nn.Embedding for object query in the first decoder layer? #225](https://github.com/facebookresearch/detr/issues/225)
