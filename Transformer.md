@@ -87,6 +87,24 @@ class TransformerEncoder(nn.Module):
 
         return output
 ```
+```python
+        output = src
+
+        for i, layer in enumerate(self.layers):
+            output = layer(output, src_mask=mask,
+                           src_key_padding_mask=src_key_padding_mask, pos=pos)
+            print("i : {}, encoder_layer.shape : {}".format(i, output.shape))
+```
+첫번째 encoder layer에서 나온 값이 다음 encoder layer의 입력으로 들어가며, 두번째 encoder layer에서 나온 값이 세번째 encoder layer의 입력으로 들어가게 된다. 이러한 과정에 `encoder_layers` 개수만큼 반복된다. 참고로, `default=6`이다. 실제로 출력값을 확인해보면 아래와 같이 나오게 된다.
+
+```text
+i : 0, encoder_layer.shape : torch.Size([850, 2, 256])
+i : 1, encoder_layer.shape : torch.Size([850, 2, 256])
+i : 2, encoder_layer.shape : torch.Size([850, 2, 256])
+i : 3, encoder_layer.shape : torch.Size([850, 2, 256])
+i : 4, encoder_layer.shape : torch.Size([850, 2, 256])
+i : 5, encoder_layer.shape : torch.Size([850, 2, 256])
+```
 
 <br>
 
