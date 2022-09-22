@@ -95,9 +95,11 @@ class TransformerEncoder(nn.Module):
                            src_key_padding_mask=src_key_padding_mask, pos=pos)
             print("i : {}, encoder_layer.shape : {}".format(i, output.shape))
 ```
-첫번째 encoder layer에서 나온 값이 다음 encoder layer의 입력으로 들어가며, 두번째 encoder layer에서 나온 값이 세번째 encoder layer의 입력으로 들어가게 된다. 이러한 과정에 `encoder_layers` 개수만큼 반복된다. 참고로, `default=6`이다. 실제로 출력값을 확인해보면 아래와 같이 나오게 된다.
+- 첫번째 encoder layer에서 나온 값이 다음 encoder layer의 입력으로 들어가며, 두번째 encoder layer에서 나온 값이 세번째 encoder layer의 입력으로 들어가게 된다. 이러한 과정이 `encoder_layers` 개수만큼 반복된다. 참고로, `default=6`이다.
+- 실제로 출력값을 확인해보면 아래와 같이 나오게 된다.
 
 ```text
+# i : index, encoder_layer.shape [w/32 * h/32, batch_size, hidden_dim]
 i : 0, encoder_layer.shape : torch.Size([850, 2, 256])
 i : 1, encoder_layer.shape : torch.Size([850, 2, 256])
 i : 2, encoder_layer.shape : torch.Size([850, 2, 256])
@@ -174,6 +176,8 @@ class TransformerEncoderLayer(nn.Module):
 - `default` : forward_post
 - `normalize_before` : Norm Layer의 위치를 Multi-Head Self-Attention(MHSA) 전에 위치시킬지 여부  
 ➡️ default : `False`
+
+<br>
 
 ## Transformer Decoder
 
