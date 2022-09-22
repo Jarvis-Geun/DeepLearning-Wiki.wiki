@@ -59,7 +59,7 @@ class Transformer(nn.Module):
 ⬇️  
 Transformer Encoder  
 ⬇️  
-`[h/32 * w/32, batch_size, d_model(=hidden_dim, 256)]`  
+`[h/32 * w/32, batch_size, hidden_dim(default=256)]`  
 
 <br>
 
@@ -184,11 +184,11 @@ class TransformerEncoderLayer(nn.Module):
 
 <img width="1123" alt="image" src="https://user-images.githubusercontent.com/89339223/191598834-8d560e24-443b-4334-984e-d67a10d473ae.png">
 
-Object queries `[batch_size, num_queries, d_model(=hidden_dim, 256)`  
+Object queries `[batch_size, num_queries, hidden_dim(default=256)]`  
 ⬇️    
-Transformer Decoder Layer `[batch_size, num_queries, d_model(=hidden_dim, 256)`  
+Transformer Decoder Layer `[batch_size, num_queries, hidden_dim(default=256)]`  
 ⬇️  
-Transformer Decoder `[decoder_layers(=6), num_queries, batch_size, d_model(=hidden_dim, 256)]`
+Transformer Decoder `[decoder_layers(=6), num_queries, batch_size, hidden_dim(default=256)]`
 
 <br>  
 
