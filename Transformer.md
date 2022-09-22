@@ -239,7 +239,7 @@ class TransformerDecoder(nn.Module):
 
 <br>
 
-`-` Transformer Decoder Layer
+### Transformer Decoder Layer
 
 - [TransformerDecoderLayer](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/models/transformer.py#L187)
 
