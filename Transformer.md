@@ -107,6 +107,7 @@ i : 3, encoder_layer.shape : torch.Size([850, 2, 256])
 i : 4, encoder_layer.shape : torch.Size([850, 2, 256])
 i : 5, encoder_layer.shape : torch.Size([850, 2, 256])
 ```
+- 참고로 `w/32 * h/32` 값은 랜덤하게 변한다. 이미지의 크기가 [랜덤하게 변하도록 설정](https://github.com/facebookresearch/detr/blob/8a144f83a287f4d3fece4acdf073f387c5af387d/datasets/coco.py#L127)되어있기 때문이다.
 
 <br>
 
